@@ -4,7 +4,7 @@ toc: true
 mathjax: true
 copyright: true
 date: 2020-04-18 17:09:17
-top: 50
+top: 
 tags:
  - 暴力数据结构
  - 算法
