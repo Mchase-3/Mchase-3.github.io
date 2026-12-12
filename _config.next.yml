@@ -1,0 +1,132 @@
+# ===============================================================
+# NexT 8 主题配置（站点级）
+# 放在站点根目录，升级 themes/next 不会覆盖这里
+# 完整说明：https://theme-next.js.org/docs/theme-settings/
+# ===============================================================
+
+# ---------------------------------------------------------------
+# 方案
+# ---------------------------------------------------------------
+scheme: Pisces
+darkmode: false
+
+# ---------------------------------------------------------------
+# 菜单
+# ---------------------------------------------------------------
+menu:
+  home: / || fa fa-home
+  tags: /tags/ || fa fa-tags
+  categories: /categories/ || fa fa-layer-group
+  archives: /archives/ || fa fa-archive
+  留言板: /commenting/ || fa fa-comment
+  about: /about/ || fa fa-user
+  友人帐: /friends/ || fa fa-address-card
+
+menu_settings:
+  icons: true
+  badges: false
+
+# ---------------------------------------------------------------
+# 侧栏 / 头像
+# ---------------------------------------------------------------
+sidebar:
+  position: left
+  width_expanded: 320
+  width_dual_column: 240
+  display: post
+  padding: 18
+  offset: 12
+
+avatar:
+  url: /images/touxiang.jpeg
+  rounded: false
+  rotated: false
+
+site_state: true
+
+# ---------------------------------------------------------------
+# 站点图标 / 社交 / 友链
+# ---------------------------------------------------------------
+favicon:
+  small: /images/mchase.ico
+  medium: /images/mchase.ico
+  apple_touch_icon: /images/touxiang.jpeg
+  safari_pinned_tab: /images/mchase.ico
+
+social:
+  GitHub: https://github.com/Mchase-3 || fab fa-github
+
+social_icons:
+  enable: true
+  icons_only: false
+  transition: false
+
+links_settings:
+  icon: fa fa-globe
+  layout: inline
+
+links:
+  中文马克思主义文库: https://www.marxists.org/chinese/
+  HSY-2019: https://www.cnblogs.com/HSY-2019/
+  洛衣博客: https://loid.top
+
+# ---------------------------------------------------------------
+# 页脚 / 文章元信息
+# ---------------------------------------------------------------
+footer:
+  since: 2020
+  icon:
+    name: fa fa-heart
+    animated: true
+    color: "#ff0000"
+  copyright: Mchase
+  powered: true
+
+post_meta:
+  item_text: true
+  created_at: true
+  updated_at:
+    enable: true
+    another_day: true
+  categories: true
+
+symbols_count_time:
+  separated_meta: true
+  item_text_total: false
+
+creative_commons:
+  license: by
+  size: small
+  sidebar: false
+  post: true
+  language: zh-Hans
+
+# ---------------------------------------------------------------
+# 数学公式（文章 front-matter 里 mathjax: true 才加载）
+# ---------------------------------------------------------------
+math:
+  every_page: false
+  mathjax:
+    enable: true
+    tags: none
+  katex:
+    enable: false
+
+# ---------------------------------------------------------------
+# 本地搜索 / 动画
+# ---------------------------------------------------------------
+local_search:
+  enable: true
+  top_n_per_article: 1
+  unescape: false
+  preload: false
+
+motion:
+  enable: true
+
+# ---------------------------------------------------------------
+# 自定义文件（站点 source/_data 下，见文件头部说明）
+# ---------------------------------------------------------------
+custom_file_path:
+  head: source/_data/head.njk
+  style: source/_data/styles.styl

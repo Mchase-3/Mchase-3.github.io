@@ -8,7 +8,7 @@ subtitle: 失去的，才会珍惜。
 description: "Mchase's blog"
 keywords: "Mchase,blog,mchase,博客"
 author: Mchase
-language: zh-Hans
+language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
@@ -46,6 +46,7 @@ render_drafts: false
 post_asset_folder: true
 relative_link: false
 future: true
+syntax_highlighter: highlight.js
 highlight:
   enable: true
   line_number: true
@@ -121,32 +122,7 @@ search:
   format: html
   limit: 10000
 
-# Live2D
-## https://github.com/EYHN/hexo-helper-live2d
-live2d:
-  # 主题 _layout.swig 已自带左侧看板娘(/live2d-widget/autoload.js)，此处关闭插件的右侧看板娘，避免出现两个
-  enable: false
-  # enable: true
-  scriptFrom: local # 默认
-  pluginRootPath: live2dw/ # node_modules 插件在站点上的根目录(相对路径)
-  pluginJsPath: lib/ # 脚本文件相对与插件根目录路径
-  pluginModelPath: assets/ # 模型文件相对与插件根目录路径
-  # scriptFrom: jsdelivr # jsdelivr CDN
-  # scriptFrom: unpkg # unpkg CDN
-  # scriptFrom: https://cdn.jsdelivr.net/npm/live2d-widget@3.x/lib/L2Dwidget.min.js # 你的自定义 url
-  tagMode: false # 标签模式, 是否仅替换 live2d tag标签而非插入到所有页面中
-  debug: false # 调试, 是否在控制台输出日志
-  model:
-    use: shizuku # 博客根目录/live2d_models/ 下的目录名
-    # use: live2d-widget-model-shizuku # npm-module package name
-    # use: wanko # 博客根目录/live2d_models/ 下的目录名
-    # use: ./wives/wanko # 相对于博客根目录的路径
-    # use: https://cdn.jsdelivr.net/npm/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json # 你的自定义 url
-  display:
-    position: right
-    width: 150
-    height: 300
-  react:
-    opacity: 0.7
-  mobile:
-    show: true # 手机中是否展示
+# 看板娘（Live2D）
+## 已从 hexo-helper-live2d 插件迁移为站点自带的 /live2d-widget/，
+## 模型放在 source/live2d_models/shizuku/，通过 source/_data/head.njk 注入；
+## 换模型改 source/live2d-widget/autoload.js 里的 modelPath。
