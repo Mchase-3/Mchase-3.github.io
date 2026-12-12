@@ -13,7 +13,7 @@ timezone: Asia/Shanghai
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://yoursite.com
+url: https://mchase-3.github.io
 root: /
 permalink: :year/:title/
 permalink_defaults:
@@ -31,7 +31,7 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
     - README.md
-    - CHAME
+    - CHANGE
 
 # Writing
 new_post_name: :title.md # File name of new posts
@@ -124,8 +124,9 @@ search:
 # Live2D
 ## https://github.com/EYHN/hexo-helper-live2d
 live2d:
-  enable: true
-  # enable: false
+  # 主题 _layout.swig 已自带左侧看板娘(/live2d-widget/autoload.js)，此处关闭插件的右侧看板娘，避免出现两个
+  enable: false
+  # enable: true
   scriptFrom: local # 默认
   pluginRootPath: live2dw/ # node_modules 插件在站点上的根目录(相对路径)
   pluginJsPath: lib/ # 脚本文件相对与插件根目录路径
@@ -136,7 +137,8 @@ live2d:
   tagMode: false # 标签模式, 是否仅替换 live2d tag标签而非插入到所有页面中
   debug: false # 调试, 是否在控制台输出日志
   model:
-    use: live2d-widget-model-shizuku # npm-module package name
+    use: shizuku # 博客根目录/live2d_models/ 下的目录名
+    # use: live2d-widget-model-shizuku # npm-module package name
     # use: wanko # 博客根目录/live2d_models/ 下的目录名
     # use: ./wives/wanko # 相对于博客根目录的路径
     # use: https://cdn.jsdelivr.net/npm/live2d-widget-model-wanko@1.0.5/assets/wanko.model.json # 你的自定义 url
