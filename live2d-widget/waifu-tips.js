@@ -4,13 +4,9 @@
  */
 
 function loadWidget(config) {
-	let { waifuPath, apiPath, cdnPath } = config;
-	let useCDN = false, modelList;
-	if (typeof cdnPath === "string") {
-		useCDN = true;
-		if (!cdnPath.endsWith("/")) cdnPath += "/";
-	}
-	if (!apiPath.endsWith("/")) apiPath += "/";
+	// 只走本地模型：模型路径在 autoload.js 的 modelPath 里指定，换模型改那一行即可
+	let { waifuPath, modelPath } = config;
+	if (!modelPath) modelPath = "/live2d_models/shizuku/shizuku.model.json";
 	localStorage.removeItem("waifu-display");
 	sessionStorage.removeItem("waifu-text");
 	document.body.insertAdjacentHTML("beforeend", `<div id="waifu">
@@ -156,14 +152,7 @@ function loadWidget(config) {
 	}
 
 	(function initModel() {
-		var modelId = localStorage.getItem("modelId"),
-			modelTexturesId = localStorage.getItem("modelTexturesId");
-		if (modelId == null) {
-			// 首次访问加载 指定模型 的 指定材质
-			var modelId = 1, // 模型 ID
-				modelTexturesId = 53; // 材质 ID
-		}
-		loadModel(modelId, modelTexturesId);
+		loadModel();
 		fetch(waifuPath)
 			.then(response => response.json())
 			.then(result => {
@@ -197,58 +186,18 @@ function loadWidget(config) {
 			});
 	})();
 
-	async function loadModelList() {
-		let response = await fetch(`${cdnPath}model_list.json`);
-		let result = await response.json();
-		modelList = result;
+	function loadModel(message) {
+		localStorage.setItem("modelId", "local");
+		loadlive2d("live2d", modelPath);
+		if (message) showMessage(message, 4000, 10);
 	}
 
-	async function loadModel(modelId, modelTexturesId, message) {
-		localStorage.setItem("modelId", modelId);
-		localStorage.setItem("modelTexturesId", modelTexturesId);
-		showMessage(message, 4000, 10);
-		if (useCDN) {
-			if (!modelList) await loadModelList();
-			let target = randomSelection(modelList.models[modelId]);
-			loadlive2d("live2d", `${cdnPath}model/${target}/index.json`);
-		} else {
-			loadlive2d("live2d", `${apiPath}get/?id=${modelId}-${modelTexturesId}`);
-			console.log(`Live2D 模型 ${modelId}-${modelTexturesId} 加载完成`);
-		}
+	function loadRandModel() {
+		showMessage("我还没有其他衣服呢！", 4000, 10);
 	}
 
-	async function loadRandModel() {
-		var modelId = localStorage.getItem("modelId"),
-			modelTexturesId = localStorage.getItem("modelTexturesId");
-		if (useCDN) {
-			if (!modelList) await loadModelList();
-			let target = randomSelection(modelList.models[modelId]);
-			loadlive2d("live2d", `${cdnPath}model/${target}/index.json`);
-			showMessage("我的新衣服好看嘛？", 4000, 10);
-		} else {
-			// 可选 "rand"(随机), "switch"(顺序)
-			fetch(`${apiPath}rand_textures/?id=${modelId}-${modelTexturesId}`)
-				.then(response => response.json())
-				.then(result => {
-					if (result.textures.id == 1 && (modelTexturesId == 1 || modelTexturesId == 0)) showMessage("我还没有其他衣服呢！", 4000, 10);
-					else loadModel(modelId, result.textures.id, "我的新衣服好看嘛？");
-				});
-		}
-	}
-
-	async function loadOtherModel() {
-		var modelId = localStorage.getItem("modelId");
-		if (useCDN) {
-			if (!modelList) await loadModelList();
-			let index = (++modelId >= modelList.models.length) ? 0 : modelId;
-			loadModel(index, 0, modelList.messages[index]);
-		} else {
-			fetch(`${apiPath}switch/?id=${modelId}`)
-				.then(response => response.json())
-				.then(result => {
-					loadModel(result.model.id, 0, result.model.message);
-				});
-		}
+	function loadOtherModel() {
+		showMessage("现在只有我一个啦～", 4000, 10);
 	}
 }
 

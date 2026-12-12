@@ -33,8 +33,8 @@ if (screen.width >= 768) {
 	]).then(() => {
 		initWidget({
 			waifuPath: live2d_path + "waifu-tips.json",
-			apiPath: "https://live2d.fghrsh.net/api/",
-			//cdnPath: "https://cdn.jsdelivr.net/gh/fghrsh/live2d_api/"
+			// 看板娘模型：换模型只改这一行（Cubism 2 的 .model.json，放在 source/live2d_models/ 下）
+			modelPath: "/live2d_models/shizuku/shizuku.model.json"
 		});
 	});
 }
