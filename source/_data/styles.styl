@@ -1,12 +1,18 @@
 // 自定义样式（站点级，升级主题不会丢）
 // 从 NexT 5 的 themes/next/source/css/_custom/custom.styl 迁移而来
 
-// 文章阴影（NexT 8 的卡片外层是 .post-block）
+// 半透明内容区：恢复 NexT 5 时代的 rgba(255,255,255,0.7) 观感
+// 内容列、侧栏、顶栏都用这个变量，改一处就都透出来了
+:root {
+  --content-bg-color: rgba(255, 255, 255, 0.7);
+}
+
+// 文章卡片：卡片本身透明，只留阴影，让背景图透过来
 .post-block {
   margin-top: 10px;
   margin-bottom: 40px;
   padding: 18px;
-  background: #fff;
+  background: transparent;
   -webkit-box-shadow: 0 0 10px rgba(196, 198, 198, 0.8);
   box-shadow: 0 0 10px rgba(196, 198, 198, 0.8);
 }
