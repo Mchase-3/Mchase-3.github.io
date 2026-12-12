@@ -1218,7 +1218,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #8b888a;
+    background: #d6ff57;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2749,11 +2749,14 @@ header.header {
     margin-bottom: 10px;
   }
 }
+:root {
+  --content-bg-color: rgba(255,255,255,0.7);
+}
 .post-block {
   margin-top: 10px;
   margin-bottom: 40px;
   padding: 18px;
-  background: #fff;
+  background: transparent;
   -webkit-box-shadow: 0 0 10px rgba(196,198,198,0.8);
   box-shadow: 0 0 10px rgba(196,198,198,0.8);
 }
