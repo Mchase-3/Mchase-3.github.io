@@ -340,6 +340,20 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-
+<script>
+(function () {
+  if (!document.getElementById('vcomments')) return;
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/valine@1.5.1/dist/Valine.min.js';
+  s.onload = function () {
+    new Valine({"el":"#vcomments","appId":"JTMzIsxMAMKzInjMyldp3lqA-gzGzoHsz","appKey":"xNjq4nw6dJzCz8fb5g5PgpK2","placeholder":"(ﾉ≧∀≦)ﾉ 来呀！ 快活呀！~","avatar":"mm","meta":["nick","mail","link"],"pageSize":10,"lang":"zh-CN","recordIP":false,"requiredFields":[]});
+  };
+  s.onerror = function () {
+    var el = document.getElementById('vcomments');
+    if (el) el.innerHTML = '<p style="color:#999">评论组件加载失败，请检查网络或 CDN。</p>';
+  };
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
